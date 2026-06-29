@@ -6,5 +6,21 @@
     "date": "2026-02-23",
     "description": "欢迎来到我的个人博客！这是我的第一篇文章。",
     "tags": []
+  },
+  {
+    "id": "SSH之-让你发出`啊`的操作",
+    "file": "SSH之-让你发出`啊`的操作.md",
+    "title": "Untitled",
+    "date": "",
+    "description": "SSH 其实不只是“远程登录”, 它更像一个 **安全通道工具箱**。\n\n---\n先来个开胃小菜 `ssh -L`\n\n`ssh -L` 本质就是:\n\n```text\n在本机开一个监听端口\n        v\n收到访问这个本机端口的数据\n  ...",
+    "tags": []
+  },
+  {
+    "id": "wsl_nfs_board_mount_summary",
+    "file": "wsl_nfs_board_mount_summary.md",
+    "title": "WSL NFS 服务暴露给板端挂载方案总结",
+    "date": "",
+    "description": "",
+    "tags": []
   }
 ]
