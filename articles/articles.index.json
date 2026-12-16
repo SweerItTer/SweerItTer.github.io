@@ -16,6 +16,14 @@
     "tags": []
   },
   {
+    "id": "omp-figma-mcp-wsl",
+    "file": "omp-figma-mcp-wsl.md",
+    "title": "在 WSL 里给 OMP 装 Figma MCP：授权页怎么没弹出来？",
+    "date": "",
+    "description": "",
+    "tags": []
+  },
+  {
     "id": "SSH之-让你发出`啊`的操作",
     "file": "SSH之-让你发出`啊`的操作.md",
     "title": "Untitled",
