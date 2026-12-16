@@ -28,7 +28,7 @@ function showMarkdown(container, source) {
       out=document.createElement('span');
       if(url) {
         const label=child.textContent.trim();
-        links.push({label:/^[ -~]+$/.test(label)?label:new URL(url).hostname,caption:label,url});
+        links.push({label:label || new URL(url).hostname,caption:label,url});
         out.className='reference';out.title=url;
       }
     }else if(tag==='input' && child.type==='checkbox'){

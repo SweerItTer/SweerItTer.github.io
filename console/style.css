@@ -27,23 +27,28 @@ main{display:grid;place-items:center;min-height:100vh;min-height:100dvh}
 @media(prefers-reduced-motion:reduce){#pad::before{transition:none}}
 
 /* Everything, including the project notes and theme menu, stays inside the LCD. */
-.lcd{color:#242b23;fill:currentColor;font:16px/1.42 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+@font-face{font-family:"LCD 12";src:url("assets/lcd-12.woff2") format("woff2");font-style:normal;font-weight:400;font-display:block}
+.lcd{color:#242b23;fill:currentColor;font:12px/1.33334 "LCD 12",monospace;font-synthesis:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lcd svg{display:block;width:100%;height:100%}
+.lcd svg text{font:36px "LCD 12",monospace}
 #reader{position:absolute;inset:4% 3.4% 2%;display:grid;grid-template-rows:minmax(0,1fr) 14%;gap:3%}
 #reader svg{border-top:1px solid #242b2370;padding-top:1%}
-#notice,noscript{position:absolute;inset:auto 0 0;margin:0;padding:2% 3%;background:#242b23;color:#c2cbb1;font-size:clamp(12px,3.25cqi,19px);overflow-wrap:anywhere}
-#text{column-count:1;column-fill:auto;column-gap:0;overflow:hidden;min-width:0;min-height:0;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqi,19px);orphans:2;widows:2}
+#notice,noscript{position:absolute;inset:auto 0 0;margin:0;padding:2% 3%;background:#242b23;color:#c2cbb1;overflow-wrap:anywhere}
+#text{column-count:1;column-fill:auto;column-gap:12px;overflow:hidden;min-width:0;min-height:0;overflow-wrap:anywhere;orphans:2;widows:2}
+@container (min-width:460px){#text,#notice,noscript{font-size:24px;line-height:30px}}
+@media (min-resolution:2dppx){@container (min-width:310px) and (max-width:459px){#text,#notice{font-size:18px;line-height:23px}}}
 #text>*{margin:0 0 .45em}
 #text>:last-child{margin-bottom:0}
-#text :is(h1,h2,h3,h4,h5,h6){font:700 1.05em/1.3 ui-monospace,monospace;break-after:avoid}
+#text :is(h1,h2,h3,h4,h5,h6){font:inherit;break-after:avoid}
+#text :is(h1,h2,h3,h4,h5,h6,strong,b,em,i){font:inherit;background:#242b2318}
 #text img{display:block;width:100%;height:auto;max-height:31cqi;object-fit:contain;image-rendering:pixelated;break-inside:avoid}
 #text :is(blockquote,pre){border-left:.16em solid currentColor;padding-left:.65em}
 #text :is(blockquote p,li p){margin:0}
 #text :is(ol,ul){padding-left:1.4em}
-#text :is(pre,code,.source){white-space:pre-wrap;font: .91em/1.38 ui-monospace,monospace}
+#text :is(pre,code,.source){white-space:pre-wrap;font:inherit}
 #text .source{user-select:text}
 #text hr{border:0;border-bottom:1px solid currentColor}
-#text table{border-collapse:collapse;width:100%;font-size:.91em;font-variant-numeric:tabular-nums;break-inside:avoid}
+#text table{border-collapse:collapse;width:100%;font:inherit;break-inside:avoid}
 #text :is(th,td){border:1px solid #242b2380;padding:.18em .24em;text-align:left}
-#text th{background:#242b2315}
+#text th{font-weight:400;background:#242b2315}
 #text .reference{border-bottom:1px dotted currentColor}
