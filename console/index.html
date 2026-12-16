@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="MouJ 的嵌入式视觉项目、Rust 练习和《灯泡》。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>SweerItTer</title>
+<script>
+try {
+  const mode = localStorage.getItem('sweeritter.lcd.theme');
+  if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+} catch {}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main aria-label="点阵掌机">
+    <div class="device">
+        <picture class="shell">
+            <source media="(max-width:640px) and (orientation:portrait)" srcset="assets/portrait.svg">
+            <img src="assets/shell.svg" alt="" draggable="false">
+        </picture>
+        <div class="lcd">
+            <svg id="menu" viewBox="0 0 588 252" aria-hidden="true"><path id="pixels"/></svg>
+            <div id="reader" hidden>
+                <article id="text"></article>
+                <svg viewBox="0 0 588 40" aria-hidden="true"><path id="pager"/></svg>
+            </div>
+            <p id="notice" role="status" hidden></p>
+            <noscript>请打开 JavaScript 后再试。</noscript>
+        </div>
+        <button type="button" id="pad" aria-describedby="guide" aria-label="圆盘，四向移动，中心确认。长按中心打开菜单和主题选项。也可用方向键、回车和 Esc。"></button>
+    </div>
+    <p id="guide" class="sr">点圆盘边缘移动，点中心确认，长按中心打开菜单。</p>
+    <input type="file" id="configFile" accept=".json,application/json" hidden tabindex="-1" aria-hidden="true">
+    <output id="announce" class="sr" aria-live="polite"></output>
+</main>
+<script>const asciiFont = {" ": [0], "!": [4, 4, 4, 4, 4, 0, 4], "\"": [10, 10, 10, 0, 0, 0, 0], "#": [10, 10, 31, 10, 31, 10, 10], "$": [4, 15, 20, 14, 5, 30, 4], "%": [24, 25, 2, 4, 8, 19, 3], "&": [12, 18, 20, 8, 21, 18, 13], "'": [4, 4, 8, 0, 0, 0, 0], "(": [2, 4, 8, 8, 8, 4, 2], ")": [8, 4, 2, 2, 2, 4, 8], "*": [0, 4, 21, 14, 21, 4, 0], "+": [0, 4, 4, 31, 4, 4, 0], ",": [0, 0, 0, 0, 0, 12, 4, 8], "-": [0, 0, 0, 31, 0, 0, 0], ".": [0, 0, 0, 0, 0, 12, 12], "/": [1, 1, 2, 4, 8, 16, 16], "0": [14, 17, 19, 21, 25, 17, 14], "1": [4, 12, 4, 4, 4, 4, 14], "2": [14, 17, 1, 2, 4, 8, 31], "3": [30, 1, 1, 14, 1, 1, 30], "4": [2, 6, 10, 18, 31, 2, 2], "5": [31, 16, 30, 1, 1, 17, 14], "6": [14, 16, 30, 17, 17, 17, 14], "7": [31, 1, 2, 4, 8, 8, 8], "8": [14, 17, 17, 14, 17, 17, 14], "9": [14, 17, 17, 17, 15, 1, 14], ":": [0, 4, 4, 0, 4, 4, 0], ";": [0, 4, 4, 0, 0, 4, 4, 8], "<": [0, 1, 2, 4, 2, 1, 0], "=": [0, 0, 31, 0, 31, 0, 0], ">": [0, 16, 8, 4, 8, 16, 0], "?": [14, 17, 1, 2, 4, 0, 4], "@": [14, 17, 23, 21, 22, 16, 15], "A": [14, 17, 17, 31, 17, 17, 17], "B": [30, 17, 17, 30, 17, 17, 30], "C": [15, 16, 16, 16, 16, 16, 15], "D": [30, 17, 17, 17, 17, 17, 30], "E": [31, 16, 16, 30, 16, 16, 31], "F": [31, 16, 16, 30, 16, 16, 16], "G": [15, 16, 16, 23, 17, 17, 15], "H": [17, 17, 17, 31, 17, 17, 17], "I": [14, 4, 4, 4, 4, 4, 14], "J": [7, 2, 2, 2, 2, 18, 12], "K": [17, 18, 20, 24, 20, 18, 17], "L": [16, 16, 16, 16, 16, 16, 31], "M": [17, 27, 21, 21, 17, 17, 17], "N": [17, 25, 25, 21, 19, 19, 17], "O": [14, 17, 17, 17, 17, 17, 14], "P": [30, 17, 17, 30, 16, 16, 16], "Q": [14, 17, 17, 17, 21, 18, 13], "R": [30, 17, 17, 30, 20, 18, 17], "S": [15, 16, 16, 14, 1, 1, 30], "T": [31, 4, 4, 4, 4, 4, 4], "U": [17, 17, 17, 17, 17, 17, 14], "V": [17, 17, 17, 17, 17, 10, 4], "W": [17, 17, 17, 21, 21, 21, 10], "X": [17, 17, 10, 4, 10, 17, 17], "Y": [17, 17, 10, 4, 4, 4, 4], "Z": [31, 1, 2, 4, 8, 16, 31], "[": [14, 8, 8, 8, 8, 8, 14], "\\": [16, 16, 8, 4, 2, 1, 1], "]": [14, 2, 2, 2, 2, 2, 14], "^": [4, 10, 17, 0, 0, 0, 0], "_": [0, 0, 0, 0, 0, 0, 30], "`": [8, 4, 2, 0, 0, 0, 0], "a": [0, 0, 14, 1, 15, 17, 15], "b": [16, 16, 22, 25, 17, 17, 30], "c": [0, 0, 14, 16, 16, 17, 14], "d": [1, 1, 13, 19, 17, 17, 15], "e": [0, 0, 14, 17, 31, 16, 14], "f": [6, 9, 8, 30, 8, 8, 8], "g": [0, 0, 15, 17, 17, 15, 1, 14], "h": [16, 16, 22, 25, 17, 17, 17], "i": [4, 0, 12, 4, 4, 4, 14], "j": [2, 0, 6, 2, 2, 2, 18, 12], "k": [16, 16, 18, 20, 24, 20, 18], "l": [12, 4, 4, 4, 4, 4, 14], "m": [0, 0, 26, 21, 21, 21, 21], "n": [0, 0, 22, 25, 17, 17, 17], "o": [0, 0, 14, 17, 17, 17, 14], "p": [0, 0, 30, 17, 17, 30, 16, 16], "q": [0, 0, 15, 17, 17, 15, 1, 1], "r": [0, 0, 22, 25, 16, 16, 16], "s": [0, 0, 15, 16, 14, 1, 30], "t": [8, 8, 30, 8, 8, 9, 6], "u": [0, 0, 17, 17, 17, 19, 13], "v": [0, 0, 17, 17, 17, 10, 4], "w": [0, 0, 17, 17, 21, 21, 10], "x": [0, 0, 17, 10, 4, 10, 17], "y": [0, 0, 17, 17, 17, 15, 1, 14], "z": [0, 0, 31, 2, 4, 8, 31], "{": [2, 4, 4, 8, 4, 4, 2], "|": [4, 4, 4, 4, 4, 4, 4], "}": [8, 4, 4, 2, 4, 4, 8], "~": [0, 0, 9, 22, 0, 0, 0]};</script>
+<script type="application/json" id="initial-menu">{"name": "SweerItTer", "intro": "我是 MouJ。平时用 C 和 C++ 折腾嵌入式 Linux，最近在用 Rust 手写一个 grep。", "label": "Projects", "md": ["我喜欢在一帧画面上较劲。从摄像头一路追到屏幕，能省掉一次内存拷贝，我就觉得这工夫没白花。", "", "AI 写完一段代码的工夫，可能还不够我把它读一遍。活儿交了，提交记录里是我的名字。偶尔也会有点不甘心，我最想弄懂的那部分，反倒没来得及看。"], "items": [{"label": "EdgeVision", "id": "edge", "caption": "RK356x 上的采集、推理和显示", "lcd": ["RK356x / RKNN / HDMI", "4K 30 fps   80-170 ms"], "md": ["## EdgeVision", "", "在板子上把摄像头、推理、录像和 HDMI 显示接起来。录像中途拔掉显示器，再插上，显示这一路可以单独恢复。", "", "4K、30 fps 下测了 28 次，从镜头到屏幕，最快 80 ms，最慢 170 ms。", "", "| 延迟 (ms) | 80 | 90 | 160 | 170 |", "| --- | ---: | ---: | ---: | ---: |", "| 次数 | 18 | 3 | 3 | 4 |"], "items": [{"label": "Open GitHub", "url": "https://github.com/SweerItTer/EdgeVision-app"}, {"label": "Test log", "caption": "测试记录", "url": "https://github.com/SweerItTer/EdgeVision-app#当前性能指标"}]}, {"label": "utilsCore", "id": "core", "caption": "一帧图像从采集到显示的底层库", "lcd": ["V4L2 / RGA / MPP / DRM", "Shared DMA-BUF"], "md": ["## utilsCore", "", "我把采集、格式转换、编码和显示拆成几个能单独用的模块，用 `DMA-BUF` 传递图像。", "", "同一帧交给显示和编码两边用，谁还在读、什么时候才能交还给相机，这些事都得说清楚。"], "items": [{"label": "Open GitHub", "url": "https://github.com/SweerItTer/utilsCore"}]}, {"label": "IMX415", "id": "sensor", "caption": "泰山派摄像头移植笔记和配套文件", "lcd": ["RK3566 / IMX415", "Driver / DTS / IQ"], "md": ["## IMX415", "", "给泰山派接 IMX415 时用到的相机驱动、设备树和 IQ 文件。", "", "把移植时要一起对照的三个文件留在一处。碰上相同的板子和传感器，可以从这里开始看。"], "items": [{"label": "Open GitHub", "url": "https://github.com/SweerItTer/imx415_about"}]}, {"label": "MVS", "id": "mvs", "caption": "在 Qt 窗口里看工业相机的实时画面", "lcd": ["C++ / Qt", "Industrial cameras"], "md": ["## MVS_Subdevelop", "", "把不同厂商的工业相机接到同一套界面里，找设备、调采集参数、实时预览。", "", "这是我写上位机时做的东西。后来我顺着窗口里的那幅画面，一路往采集和显示的底层摸。"], "items": [{"label": "Open GitHub", "url": "https://github.com/SweerItTer/MVS_Subdevelop"}]}, {"label": "grep", "id": "grep", "caption": "手写一个 grep，拿它学 Rust", "lcd": ["Rust / CLI", "Highlight matches"], "md": ["## rust-grep-demo", "", "给第一个命中的词加上颜色，后面几个词的下标就全偏了。", "", "我给字符串插入了颜色控制码，却还拿原来的下标改下一处。把匹配区间排好序，**倒过来改**，前面的下标就不用跟着变了。"], "items": [{"label": "Open GitHub", "url": "https://github.com/SweerItTer/rust-grep-demo"}]}, {"label": "RustNFS", "id": "nfs", "caption": "给 Windows 重写一个 NFS 工具", "lcd": ["Rust / Windows", "NFS server"], "md": ["## RustNFS", "", "原来用的 NFS 工具年头太久，已经没人维护了。索性试着用 Rust 写一个，方便开发板挂载 Windows 上的目录。", "", "折腾过配置校验，也改过端口冲突时的处理。"]}, {"label": "Archive", "id": "archive", "caption": "追番、下载器、上位机和光标拖尾", "md": "## 旧硬盘\n\n追番、下载器、上位机和光标拖尾。", "items": [{"label": "Bilibili to Bangumi", "caption": "把 B 站追番列表迁到 Bangumi", "md": "## Bilibili2Bangumi\n\n把 B 站追番列表迁到 Bangumi", "url": "https://github.com/SweerItTer/Bilibili2Bangumi"}, {"label": "OxideTerm #915", "caption": "我给终端提的光标拖尾建议", "md": "## OxideTerm #915\n\n我给终端提的光标拖尾建议", "url": "https://github.com/AnalyseDeCircuit/oxideterm/issues/915"}, {"label": "FaceRecognition", "caption": "用 Qt 做的人脸识别上位机", "md": "## FaceRecognition\n\n用 Qt 做的人脸识别上位机", "url": "https://github.com/SweerItTer/facerecognition"}, {"label": "Anime Downloader", "caption": "Rust 命令行下载器，支持合并音视频、保存字幕和弹幕", "md": "## BilibiliAnimeDownloader\n\nRust 命令行下载器，支持合并音视频、保存字幕和弹幕", "url": "https://github.com/SweerItTer/BilibiliAnimeDownloader"}]}, {"label": "Lamp", "id": "lamp", "caption": "灯泡", "md": ["## 灯泡", "", "> 你那儿还有灯泡吗？我摊上这只又烧了。", ">", "> —— 西街馄饨摊", "", "包里倒是有一只。本来打算今晚把自家楼道的灯换了。", "", "- 拐去西街", "- 回家，换上楼道的灯泡"], "items": [{"label": "West street", "id": "west", "caption": "拐去西街", "track": true, "md": ["![西街的馄饨摊亮起了灯。](assets/west.svg)", "", "收摊后，你帮摊主把车推回院子。摸黑上了半层楼，脚下的台阶忽然亮了。", "", "楼下，摊主一手扶着车把，一手举着手电。", "", "“你上去吧。等你家灯亮了我再走。”"]}, {"label": "Go home", "id": "home", "caption": "回家，换上楼道的灯泡", "track": true, "md": ["![馄饨车停在亮着灯的楼道口。](assets/home.svg)", "", "快到十一点，楼道里飘进来一股葱花味。", "", "你探头往下看，摊主正往门口支折叠桌。", "", "“西街太黑，借你们这盏灯用一晚。还是不放香菜？”"]}, {"label": "Notes", "caption": "创作手记", "md": ["## 创作手记", "", "一直很羡慕九十年代在 BB 机上搓游戏的那群大佬，先在 README 里过把瘾。", "", "我还在做一个文字沙盒 Dual World Sandbox。希望过了很久，街坊们还记得你把灯泡装在了哪儿。"]}]}]}</script>
+<script src="lib/marked.umd.js"></script>
+<script src="model.js"></script>
+<script src="markdown.js"></script>
+<script src="system.js"></script>
+</body>
+</html>

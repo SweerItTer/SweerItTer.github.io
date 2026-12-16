@@ -1,0 +1,49 @@
+:root{color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+main{display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.device{
+  position:relative;isolation:isolate;aspect-ratio:960/344;
+  width:min(960px,94vw,248vh);width:min(960px,94vw,248dvh);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.shell,.shell img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.lcd{position:absolute;container-type:inline-size;overflow:hidden;left:4.16666667%;top:12.20930233%;width:61.25%;height:73.25581395%;pointer-events:none}
+#pad{position:absolute;display:block;left:82.70833333%;top:49.12790698%;transform:translate(-50%,-50%);width:29.375%;aspect-ratio:1;border-radius:50%;margin:0;padding:0;border:0;color:inherit;cursor:pointer;background:transparent;appearance:none;outline:0;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pad:focus-visible{outline:2px solid #cdd1c7;outline-offset:2px}
+#pad::before{content:"";position:absolute;inset:3.12%;border-radius:50%;pointer-events:none;transition:opacity .13s;opacity:0;background:radial-gradient(ellipse at var(--x,50%) var(--y,50%),#07080b40,transparent 65%);box-shadow:inset 0 2px 4px #0007}
+#pad.pressed::before{opacity:1;transition:none}
+#pad.held::before{background:radial-gradient(ellipse at 50% 50%,#fff2,transparent 64%);opacity:1}
+#pad.drag{outline:3px solid #bdc6ad;outline-offset:-7px}
+@media(max-width:640px) and (orientation:portrait){
+  .device{aspect-ratio:668/680;width:min(496px,94vw,88vh);width:min(496px,94vw,88dvh)}
+  .lcd{left:5.98802395%;top:6.17647059%;width:88.0239521%;height:37.05882353%}
+  #pad{left:50%;top:70%;width:42.21556886%}
+}
+@media(prefers-reduced-motion:reduce){#pad::before{transition:none}}
+
+/* Everything, including the project notes and theme menu, stays inside the LCD. */
+.lcd{color:#242b23;fill:currentColor;font:16px/1.42 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.lcd svg{display:block;width:100%;height:100%}
+#reader{position:absolute;inset:4% 3.4% 2%;display:grid;grid-template-rows:minmax(0,1fr) 14%;gap:3%}
+#reader svg{border-top:1px solid #242b2370;padding-top:1%}
+#notice,noscript{position:absolute;inset:auto 0 0;margin:0;padding:2% 3%;background:#242b23;color:#c2cbb1;font-size:clamp(12px,3.25cqi,19px);overflow-wrap:anywhere}
+#text{column-count:1;column-fill:auto;column-gap:0;overflow:hidden;min-width:0;min-height:0;overflow-wrap:anywhere;font-size:clamp(12px,3.2cqi,19px);orphans:2;widows:2}
+#text>*{margin:0 0 .45em}
+#text>:last-child{margin-bottom:0}
+#text :is(h1,h2,h3,h4,h5,h6){font:700 1.05em/1.3 ui-monospace,monospace;break-after:avoid}
+#text img{display:block;width:100%;height:auto;max-height:31cqi;object-fit:contain;image-rendering:pixelated;break-inside:avoid}
+#text :is(blockquote,pre){border-left:.16em solid currentColor;padding-left:.65em}
+#text :is(blockquote p,li p){margin:0}
+#text :is(ol,ul){padding-left:1.4em}
+#text :is(pre,code,.source){white-space:pre-wrap;font: .91em/1.38 ui-monospace,monospace}
+#text .source{user-select:text}
+#text hr{border:0;border-bottom:1px solid currentColor}
+#text table{border-collapse:collapse;width:100%;font-size:.91em;font-variant-numeric:tabular-nums;break-inside:avoid}
+#text :is(th,td){border:1px solid #242b2380;padding:.18em .24em;text-align:left}
+#text th{background:#242b2315}
+#text .reference{border-bottom:1px dotted currentColor}
